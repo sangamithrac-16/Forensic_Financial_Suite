@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-500: 79 110 247;
+    --brand-600: 59 86 232;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    @apply bg-surface-900 text-slate-100 font-sans antialiased;
+    background-image: radial-gradient(ellipse at 20% 10%, rgba(79,110,247,0.08) 0%, transparent 60%),
+                      radial-gradient(ellipse at 80% 90%, rgba(99,60,247,0.06) 0%, transparent 60%);
+    min-height: 100vh;
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-surface-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-500 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand-500/70; }
+
+  /* ── Selection ── */
+  ::selection { @apply bg-brand-600/40 text-white; }
+}
+
+@layer components {
+  /* Glass card */
+  .glass {
+    @apply bg-surface-800/60 backdrop-blur-md border border-white/5 rounded-2xl;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 text-white font-medium px-5 py-2.5 rounded-xl
+           transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed
+           shadow-lg shadow-brand-600/20 hover:shadow-brand-600/40;
+  }
+  .btn-ghost {
+    @apply text-slate-400 hover:text-slate-100 hover:bg-surface-700 px-4 py-2 rounded-lg
+           transition-all duration-150;
+  }
+
+  /* Input */
+  .input-dark {
+    @apply bg-surface-700 border border-white/10 rounded-xl px-4 py-2.5 text-slate-100
+           placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50
+           focus:border-brand-500/50 transition-all duration-150 w-full;
+  }
+
+  /* Badge variants */
+  .badge-temporal  { @apply bg-blue-500/15  text-blue-300  border border-blue-500/20  px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .badge-peer      { @apply bg-purple-500/15 text-purple-300 border border-purple-500/20 px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .badge-pivot     { @apply bg-amber-500/15  text-amber-300  border border-amber-500/20  px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .badge-general   { @apply bg-slate-500/15  text-slate-300  border border-slate-500/20  px-2.5 py-0.5 rounded-full text-xs font-medium; }
+
+  /* Prose for markdown answers */
+  .answer-prose {
+    @apply text-slate-200 text-sm leading-relaxed;
+  }
+  .answer-prose h1,
+  .answer-prose h2,
+  .answer-prose h3 { @apply text-white font-semibold mt-5 mb-2; }
+  .answer-prose h2 { @apply text-base; }
+  .answer-prose h3 { @apply text-sm; }
+  .answer-prose p  { @apply mb-3; }
+  .answer-prose ul { @apply list-disc list-inside mb-3 space-y-1; }
+  .answer-prose ol { @apply list-decimal list-inside mb-3 space-y-1; }
+  .answer-prose strong { @apply text-white font-semibold; }
+  .answer-prose code {
+    @apply bg-surface-600 text-brand-400 px-1.5 py-0.5 rounded text-xs font-mono;
+  }
+  .answer-prose table {
+    @apply w-full border-collapse text-xs my-4;
+  }
+  .answer-prose th {
+    @apply border border-white/10 px-3 py-2 text-left font-semibold text-slate-300 bg-surface-700;
+  }
+  .answer-prose td {
+    @apply border border-white/10 px-3 py-2 text-slate-300;
+  }
+  .answer-prose tr:hover td { @apply bg-surface-700/50; }
+}
+
+/* ── Animations ── */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink { animation: cursor-blink 1s infinite; }
+
+@keyframes progress-bar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* ── Citation highlight ── */
+/* ── Range Slider (Multi-Handle) ── */
+.range-slider-container {
+  @apply relative h-6 flex items-center;
+}
+.range-slider-track {
+  @apply absolute w-full h-1.5 bg-surface-700 rounded-full border border-white/5;
+}
+.range-slider-highlight {
+  @apply absolute h-1.5 bg-brand-500 rounded-full shadow-[0_0_10px_rgba(79,110,247,0.3)];
+}
+.range-slider-input {
+  @apply absolute w-full pointer-events-none appearance-none bg-transparent;
+}
+.range-slider-input::-webkit-slider-thumb {
+  @apply pointer-events-auto appearance-none w-4 h-4 rounded-full bg-white border-2 border-brand-500 cursor-pointer shadow-md transition-transform hover:scale-110 active:scale-95;
+}
+.range-slider-input::-moz-range-thumb {
+  @apply pointer-events-auto appearance-none w-4 h-4 rounded-full bg-white border-2 border-brand-500 cursor-pointer shadow-md transition-transform hover:scale-110 active:scale-95;
+}
